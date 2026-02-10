@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "BIOTechBudget"
+authors = [
+  { name="Luca Mariani", email="luca.mariani@serco.com" },
+]
+description = "Biomass Technical Budget tool"
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent"
+]
+license = "MIT"
+license-files = ["LICEN[CS]E*"]
+dependencies = [
+    "click",
+    "openpyxl",
+    "pandas"
+]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/lmar76/BIOTechBudget"
+Issues = "https://github.com/lmar76/BIOTechBudget/issues"
+
+[project.scripts]
+biotechbudget = "biotechbudget.cli:main"
+
+[tool.setuptools]
+packages = ["biotechbudget", "biotechbudget.cli"]
+package-dir = {"" = "src"}
+
+[tool.setuptools.dynamic]
+version = {attr = "biotechbudget.__version__"}
+
+[tool.setuptools.package-data]
+cs2l0 = ["py.typed"]
